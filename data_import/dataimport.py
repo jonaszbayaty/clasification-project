@@ -15,7 +15,6 @@ def find_num_and_visualize():
             break
 
     match = data_test[data_test.iloc[:,0] == number]
-    
 
     row = match.sample(1).iloc[0, 1:].values
 
