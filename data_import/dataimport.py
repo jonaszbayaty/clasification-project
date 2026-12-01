@@ -6,8 +6,13 @@ def find_num_and_visualize():
     folder_data = project_path / "data"
 
     data_test = pd.read_csv(folder_data / 'mnist_test.csv')
-
-    number = int(input('podaj cyfre od 0 do 9: '))
+    while True:
+        number = int(input('podaj cyfre od 0 do 9: '))
+        if number < 0 or number > 9:
+            print('plik csv nie przyjmuje takiej wartosci. Sprobuj ponownie.')
+            continue
+        else:
+            break
 
     match = data_test[data_test.iloc[:,0] == number]
 
