@@ -1,12 +1,12 @@
-
-from data_import.dataimport import find_num_and_visualize
+from data_import.dataimport import dataimport
+from find_and_visualize_num.FindNum import find_num
+from find_and_visualize_num.VisualiseNum import visualize_num
 import matplotlib.pyplot as plt
 
 def main():
-    number, image = find_num_and_visualize()
-    plt.imshow(image, cmap='gray')
-    plt.axis('off')
-    plt.show()
+    project_path, folder_data, data_test = dataimport()
+    row = find_num(data = data_test)
+    genImg = visualize_num(row = row)
 
 if __name__ == "__main__":
     main()
